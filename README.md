@@ -29,7 +29,7 @@
 | --- | --- |
 | **创业者、管理者** | 两场会之间换换脑子；用 25 或 45 分钟专注计时处理最难的那件事 |
 | **团队** | 发给同事，当作办公室里的小彩蛋；声音能关，演示和看全屏视频时自动收起 |
-| **品牌方** | 贝壳、小蟹、星星、配色和声音都是独立素材，可以换成你的品牌形象 |
+| **品牌方** | 贝壳、小蟹、星星、配色和声音都能重做成你的品牌形象 |
 
 ### 放心装在工作电脑上
 
@@ -100,7 +100,7 @@ A five-minute break on your phone becomes thirty. Desktop Beach keeps the break 
 
 - **Founders and managers:** reset between meetings, then use the focus timer on the hardest thing on your list.
 - **Teams:** a small shared joke for the office. Sound can be turned off, and it hides during full-screen video.
-- **Brands:** the shells, crabs, stars, colours and sounds are separate assets that can be replaced with your own.
+- **Brands:** the shells, crabs, stars, colours and sounds can all be redone in your own style.
 
 ### Safe for a work computer
 
