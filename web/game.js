@@ -33,7 +33,7 @@ const SK=[.62,.62,.6,.62,.6,.62];
 function drawShell(q,k,x,y,s,a=0,fl=1){const e=ART.shells[k];q.save();q.translate(x,y);q.rotate(a);q.scale(s*fl,s);q.drawImage(im.sh[k],-e.w/2,-e.h/2,e.w,e.h);q.restore()}
 function addShell(){const k=R()*6|0;for(let i=0;i<20;i++){const x=rr(60,VW-220);if(shells.every(s=>Math.abs(s.x-x)>86)&&castles.every(c=>Math.abs(c.x-x)>80)){shells.push({k,x,y:ground+30,a:rr(-.3,.3),st:0,in:0,q:0,t:0,fl:R()<.5?-1:1,s:SK[k]*rr(.86,1.05)});return}}}
 const shellY=s=>ground-hAt(gf,s.x)*.45-19*s.s/.62+(1-s.in)*40;
-function hitShell(s){bump(3);const y=shellY(s);s.q=1;if(s.st===0){s.st=1;s.cut=pieces[s.k].filter(()=>R()<.75);sfx('crack',.9,s.x);chips(s.x,y,s.k,5)}else if(s.st===1){s.st=2;s.t=0;sfx('shatter',1,s.x);sfx('glow',.4,s.x,.05);shatter(s,y)}else if(s.st===2&&s.t>.25)launch(s)}
+function hitShell(s){bump(3);const y=shellY(s);s.q=1;if(s.st===0){s.st=1;s.t=0;s.cut=pieces[s.k].filter(()=>R()<.75);sfx('crack',.9,s.x);chips(s.x,y,s.k,5)}else if(s.st===1){s.st=2;s.t=0;sfx('shatter',1,s.x);sfx('glow',.4,s.x,.05);shatter(s,y)}else if(s.st===2&&s.t>.25)launch(s)}
 function shatter(s,y){const c=Math.cos(s.a),n=Math.sin(s.a);pieces[s.k].forEach((p,i)=>{const o=pieceImg[s.k][i],px=(c*o.x*s.fl-n*o.y)*s.s,py=(n*o.x*s.fl+c*o.y)*s.s,a=Math.atan2(py,px);bits.push({im:o.c,w:o.w,h:o.h,s:s.s,x:s.x+px,y:y+py,vx:Math.cos(a)*rr(90,230),vy:Math.sin(a)*150-rr(120,300),r:s.a,vr:rr(-9,9),t:0,l:rr(3,5),fl:s.fl})});burst(s.x,y,s.k,16);kick(gf,0,ground,s.x,34,0)}
 const chips=(x,y,k,n)=>{for(let i=0;i<n;i++)burst1(x,y,k,rr(60,170))},burst=(x,y,k,n)=>{for(let i=0;i<n;i++)burst1(x,y,k,rr(80,340))};
 function burst1(x,y,k,v){const a=rr(0,TAU);falls.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,k:k%6,t:0,l:rr(.5,1.2),s:rr(2,5)})}
