@@ -1,0 +1,13 @@
+// node 截图.mjs 输出目录 脚本.js   VW/VH/DPR 控制尺寸；脚本以 //# 名字 分段
+import{spawn}from'child_process';import fs from'fs';import path from'path';import{fileURLToPath,pathToFileURL}from'url';
+const[out,scr]=process.argv.slice(2),d=path.dirname(fileURLToPath(import.meta.url));fs.mkdirSync(out,{recursive:true});const E=process.env,prof=path.resolve(out,'prof-'+process.pid);
+const ch=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--remote-debugging-port=0','--user-data-dir='+prof,'--no-first-run','--hide-scrollbars','--use-angle=d3d11','--ignore-gpu-blocklist','about:blank'],{stdio:'ignore'});
+let port;for(let i=0;i<100&&!port;i++){await new Promise(r=>setTimeout(r,150));try{port=fs.readFileSync(prof+'/DevToolsActivePort','utf8').split('\n')[0]}catch{}}
+const pg=(await(await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t=>t.type==='page'),ws=new WebSocket(pg.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);let id=0;const wait={};
+ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){wait[m.id](m);delete wait[m.id]}else if(m.method==='Runtime.exceptionThrown')console.log('页面报错',m.params.exceptionDetails.exception?.description?.slice(0,500))};
+const send=(method,params={})=>new Promise((r,j)=>{wait[++id]=m=>m.error?j(Error(JSON.stringify(m.error))):r(m.result);ws.send(JSON.stringify({id,method,params}))});
+const js=async x=>{const r=await send('Runtime.evaluate',{expression:x,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||'err');return r.result.value};
+try{await send('Runtime.enable');await send('Page.enable');await send('Emulation.setDeviceMetricsOverride',{width:+E.VW||390,height:+E.VH||844,deviceScaleFactor:+E.DPR||2,mobile:false});await send('Page.navigate',{url:pathToFileURL(path.join(d,'../dist/page.html')).href+'?test'+(E.QS||'')});
+for(let i=0;i<80;i++){await new Promise(r=>setTimeout(r,200));if(await js('!!window.NN'))break}await new Promise(r=>setTimeout(r,900));
+for(const s of fs.readFileSync(scr,'utf8').split(/^\/\/# ?/m).slice(1)){const i=s.indexOf('\n'),n=s.slice(0,i).trim();const v=await js(`(async()=>{${s.slice(i)}})()`);if(v!==undefined)console.log(n,JSON.stringify(v));const png=E.PNG;const p=await send('Page.captureScreenshot',png?{format:'png'}:{format:'jpeg',quality:90});fs.writeFileSync(`${out}/${n}.${png?'png':'jpg'}`,Buffer.from(p.data,'base64'))}}
+catch(e){console.log('出错',e.message);process.exitCode=1}finally{await Promise.race([send('Browser.close').catch(()=>{}),new Promise(r=>setTimeout(r,2000))]);ch.kill();setTimeout(()=>{try{fs.rmSync(prof,{recursive:true,force:true})}catch{}process.exit()},600)}

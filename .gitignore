@@ -1,0 +1,9 @@
+dist/
+源码/
+*.exe
+*.zip
+*.dmg
+/使用说明.txt
+/WebView2许可.txt
+/浏览器试玩.html
+.DS_Store
