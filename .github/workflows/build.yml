@@ -21,7 +21,7 @@ jobs:
       - shell: bash
         run: |
           curl -sSfL -o wv.zip https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2/1.0.4443.33
-          mkdir wv && unzip -q wv.zip -d wv
+          7z x -y -owv wv.zip >/dev/null
           WEBVIEW2="$(cygpath -m "$PWD/wv")" node tools/build.mjs windows
           mkdir -p "dist/z/桌面小海滩" && cp dist/桌面小海滩.exe windows/使用说明.txt "dist/z/桌面小海滩/" && cp wv/LICENSE.txt "dist/z/桌面小海滩/WebView2许可.txt"
           cd dist/z && 7z a -tzip ../DesktopBeach-Windows.zip 桌面小海滩
