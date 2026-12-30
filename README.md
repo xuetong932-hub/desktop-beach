@@ -57,7 +57,7 @@
 - **Mac**：拖进“应用程序”再打开。提示无法验证时先点“完成”，再到 **系统设置 → 隐私与安全性**，拉到最下面点“仍要打开”。
 - **Windows**：弹出蓝色提示时，点“更多信息”→“仍要运行”。
 
-点右下角的海螺打开工具盒。收起或叫回来：Mac 按 <kbd>⌃</kbd><kbd>⌥</kbd><kbd>B</kbd>，Windows 按 <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd>。
+点右下角的海螺打开工具盒，最下面一行可以切换中文 / English。收起或叫回来：Mac 按 <kbd>⌃</kbd><kbd>⌥</kbd><kbd>B</kbd>，Windows 按 <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>B</kbd>。
 
 ### 合作
 
@@ -80,7 +80,7 @@
 
 **Desktop Beach is a stress-relief tool that lives on your desktop.** Back-to-back meetings, a deck due tonight, a brain that has stopped working: skip the phone, smash something on your screen, and be back at work ten seconds later.
 
-<p align="center"><img src="docs/mac.jpg" width="760" alt="A folder shattering on a real Mac desktop"><br><sub>Running on macOS</sub></p>
+<p align="center"><img src="docs/menu-en.jpg" alt="The Desktop Beach menu in English, open on a desktop"><br><sub>The menu in English</sub></p>
 
 ### Why it exists
 
@@ -111,10 +111,12 @@ A five-minute break on your phone becomes thirty. Desktop Beach keeps the break 
 
 ### Download
 
-Get it from [Releases](../../releases/latest). The in-app menu is currently in Chinese; the pictures above show what each item does.
+Get it from [Releases](../../releases/latest). The app follows your system language, and you can switch between English and 中文 in the last row of the menu.
 
 - **Mac:** `DesktopBeach-Mac.dmg`, macOS 13 or later, Intel and Apple silicon
 - **Windows:** `DesktopBeach-Windows.zip`, Windows 10 or 11, 64-bit
+
+<p align="center"><img src="docs/mac.jpg" width="760" alt="A folder shattering on a real Mac desktop"><br><sub>Running on macOS</sub></p>
 
 The app is not yet signed, so your system will warn you the first time. On a Mac, click Done, then go to **System Settings → Privacy & Security** and choose **Open Anyway**. On Windows, choose **More info → Run anyway**.
 

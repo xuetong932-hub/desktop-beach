@@ -1,0 +1,4 @@
+"CFBundleName" = "桌面小海滩";
+"CFBundleDisplayName" = "桌面小海滩";
+"NSAppleEventsUsageDescription" = "用来询问访达桌面图标在哪里，这样才能把它们“捏碎”。只读位置，不会移动或修改文件。";
+"NSDesktopFolderUsageDescription" = "用来显示桌面文件的预览图，碎片才和图标一样。不会修改或上传文件。";

@@ -24,6 +24,7 @@ let front = NSWorkspace.shared.frontmostApplication?.processIdentifier
 if let s = arr("shells").first(where: { ($0[2] as? NSNumber)?.intValue == 0 }) { let q = d(s); click(q, 2); nap(0.3); shot("2-捏贝壳"); nap(1); ok(arr("shells").contains { abs(d($0)[0] - q[0]) < 3 && ($0[2] as! NSNumber).intValue >= 2 } || (st()["lamps"] as? Int ?? 0) > 0, "贝壳捏碎") } else { bad("没有贝壳") }
 ok(NSWorkspace.shared.frontmostApplication?.processIdentifier == front, "没有抢走焦点")
 click(fab()); nap(1.2); shot("3-工具盒")
+for i in 0..<2 { let en = st()["en"] as? Bool; ok(btn("quit") != nil && (st()["over"] as? [Any])?.isEmpty == true, "工具盒文字放得下（\(en == true ? "英文" : "中文")）\(st()["over"] ?? "")"); shot("3-语言\(i)"); open("lang"); nap(0.6); ok(en != nil && st()["en"] as? Bool != en, "切换语言") }
 print("窗口数", st()["wins"] ?? "?"); open("desk"); nap(1.5); print("露出桌面后窗口数", st()["wins"] ?? "?"); ok((st()["wins"] as? NSNumber)?.intValue == 0, "露出桌面")
 open("tool:icon"); for _ in 0..<30 where ints("icons").isEmpty { nap(0.5) }; nap(1); print(log().filter { !$0.hasPrefix("{") }); ok(!ints("icons").isEmpty, "读到桌面图标 \(ints("icons").count) 个"); shot("4-捏图标前")
 if let q = arr("free").first { let i = (q[0] as! NSNumber).intValue; click(Array(d(Array(q.dropFirst()))), 2); nap(0.25); shot("5-捏碎"); nap(1); ok(ints("icons")[i] == 2, "图标捏碎"); nap(3); shot("6-碎后"); nap(8); ok(ints("icons")[i] == 0, "图标复原"); shot("7-复原") } else { bad("没有露出来的图标") }

@@ -5,5 +5,5 @@ defaults write com.apple.finder CreateDesktop -bool true; killall Finder; sleep 
 osascript -e "tell application \"System Events\" to set picture of every desktop to \"$PWD/tests/wall.jpg\"" & sleep 5; kill $! 2>/dev/null
 open -a TextEdit README.md; sleep 3
 swiftc -swift-version 5 tests/mac.swift -o dist/mactest || exit 1
-BEACH_TEST="$T" "dist/桌面小海滩.app/Contents/MacOS/DesktopBeach" & P=$!
+BEACH_TEST="$T" "dist/Desktop Beach.app/Contents/MacOS/DesktopBeach" & P=$!
 sleep 4; perl -e 'alarm 150; exec @ARGV' dist/mactest "$T" $P; R=$?; ps -o %cpu,rss -p $P; kill $P 2>/dev/null; grep -v '^{' "$T/test.log" | head; exit $R

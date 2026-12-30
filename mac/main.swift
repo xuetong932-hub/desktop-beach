@@ -63,8 +63,13 @@ final class Beach: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNa
     func menu() {
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let i = NSImage(named: "AppIcon") ?? NSApp.applicationIconImage { let k = i.copy() as! NSImage; k.size = NSSize(width: 18, height: 18); status.button?.image = k }
-        status.button?.toolTip = "桌面小海滩"
-        let m = NSMenu(); for (t, s) in [("显示 / 隐藏（⌃⌥B）", #selector(toggle)), ("全部复原", #selector(heal)), ("退出", #selector(quit))] { let i = NSMenuItem(title: t, action: s, keyEquivalent: ""); i.target = self; m.addItem(i) }
+        labels()
+    }
+    /// 菜单文字：默认跟随系统语言，页面里切换后会改
+    var zh = Locale.preferredLanguages.first?.hasPrefix("zh") ?? false
+    func labels() {
+        status.button?.toolTip = zh ? "桌面小海滩" : "Desktop Beach"
+        let m = NSMenu(); for (t, s) in [(zh ? "显示 / 隐藏（⌃⌥B）" : "Show / Hide (⌃⌥B)", #selector(toggle)), (zh ? "全部复原" : "Restore Everything", #selector(heal)), (zh ? "退出" : "Quit", #selector(quit))] { let i = NSMenuItem(title: t, action: s, keyEquivalent: ""); i.target = self; m.addItem(i) }
         status.menu = m
     }
     func shortcut() {
@@ -95,10 +100,11 @@ final class Beach: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNa
         switch k {
         case "ready":
             ready = true; let c = (store.string(forKey: "settings")?.data(using: .utf8)).flatMap { try? JSONSerialization.jsonObject(with: $0) }
-            send(["t": "init", "cfg": c ?? NSNull(), "test": testDir != nil]); winKey = ""; wins()
+            send(["t": "init", "cfg": c ?? NSNull(), "sys": zh ? "zh" : "en", "test": testDir != nil]); winKey = ""; wins()
         case "hot": catcher.cursor = v == "hand" ? .pointingHand : v == "cross" ? .crosshair : .arrow; setHot(true)
         case "cold": setHot(false)
         case "icons": if v != "init" || store.bool(forKey: "iconsOK") { readIcons() }                 // 第一次点“捏图标”时才向系统要权限
+        case "lang": zh = v == "zh"; labels(); note("菜单 " + (status.menu?.items.map { $0.title }.joined(separator: " | ") ?? ""))
         case "save": store.set(v, forKey: "settings")
         case "desk": desk()
         case "hide": if !off { toggle() }
@@ -110,7 +116,7 @@ final class Beach: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKNa
     func readIcons() {
         icons.read(screen: screen, scale: scale) { [weak self] l, err in
             guard let s = self else { return }
-            if let e = err { note("图标 " + e); s.send(["t": "icons", "l": []]); s.send(["t": "toast", "s": "读不到桌面图标：请在 系统设置→隐私与安全性→自动化 里，允许桌面小海滩控制“访达”"]); return }
+            if let e = err { note("图标 " + e); s.send(["t": "icons", "l": []]); s.send(["t": "toast", "k": "noFinder"]); return }
             s.store.set(true, forKey: "iconsOK"); note("图标数 \(l.count)"); if let d = testDir { try? json(l).write(toFile: d + "/icons.json", atomically: true, encoding: .utf8) }
             s.send(["t": "icons", "l": l])
         }

@@ -1,6 +1,6 @@
-桌面小海滩（Windows 10 / 11）
+﻿桌面小海滩（Windows 10 / 11）
 
-打开：双击「桌面小海滩.exe」，不用安装。
+打开：双击「桌面小海滩 DesktopBeach.exe」，不用安装。
 如果 Windows 弹出蓝色安全提示，是因为程序没有购买数字签名：点「更多信息」→「仍要运行」。
 
 怎么玩（点右下角的海螺打开工具盒）
@@ -13,7 +13,30 @@
 · 专注 25 / 45 分钟：小蟹陪你把沙堡慢慢堆高，到点鲸鱼来叫你休息
 
 右键：退出当前玩法    Ctrl + Alt + B：收起 / 叫回来
-声音、星沙、小蟹、贝壳的多少都能在工具盒里调。看全屏视频或玩游戏时会自动收起。
+声音、星沙、小蟹、贝壳的多少都能在工具盒里调，最下面一行可以切换中文 / English。看全屏视频或玩游戏时会自动收起。
 
 放心：图标只是画面碎了，不会移动、修改或删除任何文件；程序不联网上传任何东西。
 删除：退出后删掉 exe，再删掉文件夹 %LocalAppData%\DesktopBeach 即可。
+
+----------------------------------------
+
+Desktop Beach (Windows 10 / 11)
+
+To open: double-click "桌面小海滩 DesktopBeach.exe". There is nothing to install.
+If Windows shows a blue warning, that is because the app is not signed: choose "More info", then "Run anyway".
+
+How to play (click the conch in the bottom-right corner to open the menu)
+- Crack shells: click twice and a star flies to the top of the screen. Collect seven and a whale swims by.
+- Crabs: poke one and it hides in its shell, or pick it up and throw it. They build sandcastles you can crush.
+- Smash icons: press Win + D to show the desktop, then click an icon twice. It rebuilds in about 10 seconds.
+- Smash it all: breaks every desktop icon that is showing.
+- Tap the glass: tap the same spot three times to reveal a galaxy.
+- Pour stardust: sand settles on your windows. Sweep it away with the mouse.
+- Focus for 25 or 45 minutes: the crabs build a sandcastle as you work, and a whale tells you when to rest.
+
+Right-click: stop the current game    Ctrl + Alt + B: hide / bring back
+Sound, sand, crabs and shells can be adjusted in the menu. The last row switches between 中文 and English.
+The app hides itself during full-screen video and games.
+
+Your files are safe: only the picture breaks. Nothing is moved, changed, deleted or uploaded.
+To remove: quit, delete the exe, then delete the folder %LocalAppData%\DesktopBeach.
