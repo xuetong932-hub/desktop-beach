@@ -5,7 +5,7 @@ func log() -> [String] { ((try? String(contentsOfFile: dir + "/test.log", encodi
 func st() -> [String: Any] { log().last { $0.hasPrefix("{") }.flatMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) as? [String: Any] } ?? [:] }
 func nap(_ t: Double) { Thread.sleep(forTimeInterval: t) }
 let K = Double(NSScreen.screens[0].backingScaleFactor)
-func ev(_ t: CGEventType, _ p: CGPoint) { CGEvent(mouseEventSource: nil, mouseType: t, mouseCursorPosition: p, mouseButton: .left)?.post(tap: .cghidEventTap) }
+func ev(_ t: CGEventType, _ p: CGPoint) { let e = CGEvent(mouseEventSource: nil, mouseType: t, mouseCursorPosition: p, mouseButton: .left); e?.flags = []; e?.post(tap: .cghidEventTap) }
 func move(_ q: [Double]) { ev(.mouseMoved, CGPoint(x: q[0] / K, y: q[1] / K)); nap(0.35) }
 func click(_ q: [Double], _ n: Int = 1) { move(q); let p = CGPoint(x: q[0] / K, y: q[1] / K); for _ in 0..<n { ev(.leftMouseDown, p); nap(0.06); ev(.leftMouseUp, p); nap(0.16) } }
 func shot(_ n: String) { let p = Process(); p.executableURL = URL(fileURLWithPath: "/usr/sbin/screencapture"); p.arguments = ["-x", dir + "/" + n + ".png"]; try? p.run(); p.waitUntilExit() }

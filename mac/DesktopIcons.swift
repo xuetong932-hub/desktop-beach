@@ -15,16 +15,20 @@ final class DesktopIcons {
             do { try p.run() } catch { return end([], error.localizedDescription) }
             let d = o.fileHandleForReading.readDataToEndOfFile(), er = e.fileHandleForReading.readDataToEndOfFile(); p.waitUntilExit()
             guard p.terminationStatus == 0, let a = try? JSONSerialization.jsonObject(with: d) as? [Any], a.count == 2, let u = a[0] as? [String], let q = a[1] as? [Any] else { return end([], String(data: er, encoding: .utf8) ?? "?") }
+            note("访达返回 " + (String(data: d, encoding: .utf8) ?? "").prefix(400))
             let v = Self.view(), S = v.size, W = max(S + 36, min(v.grid + S * 0.55, S + 70)), H = S + v.text * 2 + 18; var r: [[String: Any]] = []
             for (i, s) in u.enumerated() where i < q.count && r.count < 200 {
-                guard let url = URL(string: s), let xy = q[i] as? [Double], xy.count == 2 else { continue }
-                let c = CGPoint(x: xy[0], y: xy[1])                                  // 图标中心，主屏左上角为原点
+                guard let url = URL(string: s), let c = Self.point(q[i]) else { continue }  // 图标中心，主屏左上角为原点
                 guard c.x > 0, c.y > 0, c.x < f.width, c.y < f.height, let img = self.image(url, S, scale) else { continue }
                 let cell = CGRect(x: c.x - W / 2, y: c.y - S / 2 - 4, width: W, height: H), k = scale
                 r.append(["id": "\(Int(c.x))_\(Int(c.y))_\(url.lastPathComponent.hashValue)", "x": (c.x - S / 2) * k, "y": (c.y - S / 2) * k, "s": S * k, "img": img, "c": [cell.minX * k, cell.minY * k, cell.width * k, cell.height * k], "patch": wall.patch(cell) as Any? ?? NSNull()])
             }
             end(r, nil)
         }
+    }
+    private static func point(_ v: Any) -> CGPoint? {                                        // 访达可能给 {x,y}，也可能给 [x,y]
+        if let d = v as? [String: Any], let x = d["x"] as? Double, let y = d["y"] as? Double { return CGPoint(x: x, y: y) }
+        if let a = v as? [Double], a.count == 2 { return CGPoint(x: a[0], y: a[1]) }; return nil
     }
     /// 访达里设置的桌面图标大小、间距、文字大小
     private static func view() -> (size: CGFloat, grid: CGFloat, text: CGFloat) {
