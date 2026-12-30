@@ -8,7 +8,7 @@ const TX={
  glass:['敲玻璃','Tap the glass'],glass2:['敲三下看见银河','3 taps to a galaxy'],
  rain:['撒星沙','Pour stardust'],rain2:['跟着鼠标往下撒','Move to pour'],
  boom:['全部震碎','Smash it all'],boom2:['一下震碎所有图标','Every icon at once'],
- desk:['露出桌面','Show desktop'],desk2:['再点一次窗口都回来','Click again to undo'],
+ desk:['露出桌面','Show desktop'],desk2:['再点一次窗口都回来','Hide windows'],
  clean:['扫沙子','Sweep up'],clean2:['桌面和窗口顶都扫净','Clear all the sand'],
  stop:['结束专注','End focus'],m25:['25 分钟','25 min'],m45:['45 分钟','45 min'],
  vol:['声音','Sound'],sand:['星沙','Sand'],crab:['小蟹','Crabs'],shell:['贝壳','Shells'],

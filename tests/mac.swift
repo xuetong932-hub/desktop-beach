@@ -21,7 +21,10 @@ func shown() -> Bool { (CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNul
 for _ in 0..<40 { nap(0.5); if !arr("shells").isEmpty { break } }; nap(5)
 print("状态", st()); shot("1-启动"); ok(!st().isEmpty, "画面启动"); ok((st()["ac"] as? String) == "running", "声音已就绪"); ok(((st()["fps"] as? NSNumber)?.intValue ?? 0) >= 15, "帧率 \(st()["fps"] ?? "?")")
 let front = NSWorkspace.shared.frontmostApplication?.processIdentifier
-if let s = arr("shells").first(where: { ($0[2] as? NSNumber)?.intValue == 0 }) { let q = d(s); click(q, 2); nap(0.3); shot("2-捏贝壳"); nap(1); ok(arr("shells").contains { abs(d($0)[0] - q[0]) < 3 && ($0[2] as! NSNumber).intValue >= 2 } || (st()["lamps"] as? Int ?? 0) > 0, "贝壳捏碎") } else { bad("没有贝壳") }
+// 小蟹站在贝壳前面时点到的是小蟹，所以挑一个旁边没有小蟹的贝壳
+func freeShell() -> [Any]? { let cx = arr("crabs").map { d($0)[0] }; return arr("shells").first { s in (s[2] as? NSNumber)?.intValue == 0 && !cx.contains { abs($0 - d(s)[0]) < 75 * K } } }
+for _ in 0..<20 where freeShell() == nil { nap(0.5) }
+if let s = freeShell() { let q = d(s); click(q, 2); nap(0.3); shot("2-捏贝壳"); nap(1); ok(arr("shells").contains { abs(d($0)[0] - q[0]) < 3 && ($0[2] as! NSNumber).intValue >= 2 } || (st()["lamps"] as? Int ?? 0) > 0, "贝壳捏碎") } else { bad("没有贝壳") }
 ok(NSWorkspace.shared.frontmostApplication?.processIdentifier == front, "没有抢走焦点")
 click(fab()); nap(1.2); shot("3-工具盒")
 for i in 0..<2 { let en = st()["en"] as? Bool; ok(btn("quit") != nil && (st()["over"] as? [Any])?.isEmpty == true, "工具盒文字放得下（\(en == true ? "英文" : "中文")）\(st()["over"] ?? "")"); shot("3-语言\(i)"); open("lang"); nap(0.6); ok(en != nil && st()["en"] as? Bool != en, "切换语言") }
